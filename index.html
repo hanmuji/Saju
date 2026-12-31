@@ -1,71 +1,15 @@
-<!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>우리끼리 사주방</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>사주풀이방 · 아홉 친구의 사주 앨범</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#28283e;font:16px/1.7 system-ui,sans-serif;word-break:keep-all}
-main,header{max-width:900px;margin:auto;padding:0 20px}header{display:flex;align-items:center;justify-content:space-between;height:72px;font-weight:700}header span{color:#7c5364;font-size:13px;letter-spacing:3px}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:linear-gradient(#232442,#514468 51%,#cf8983 91%);color:#fff6e3;padding:54px 6% 104px}
-svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-h1,h2,.han,header b{font-family:Georgia,'Noto Serif KR',Batang,serif}
-h1{font-size:clamp(30px,5.6vw,52px);letter-spacing:-.05em;margin:4px 0 8px;line-height:1.4}
-.hero small{letter-spacing:6px;color:#fedaa7}p{margin:6px 0}.hero p{font-size:15px}
-nav{display:flex;border-bottom:1px solid #d8cfc1;margin:13px 0 26px}
-button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;background:none;border:0}
-nav button{flex:1;padding:14px 0;border-bottom:3px solid transparent;font-weight:650}
-nav [aria-pressed=true]{color:#903c4a;border-color:#a34b55}
-h2{margin:0;font-size:25px}#hint,footer{color:#645e66;font-size:14px}
-#keys{display:grid;gap:10px;margin:20px 0;grid-template-columns:repeat(5,1fr)}
-#keys button{padding:14px 0;border-radius:14px;background:var(--bg);color:var(--ink);border:1px solid transparent;font-weight:700}
-.han{display:block;font-size:32px;line-height:1.4;font-weight:500}
-#keys [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-button:hover{filter:brightness(.95)}
-#detail{background:#fffdf9;border-radius:16px;border:1px solid #e4dacb;padding:24px}
-#detail b{font-size:21px}#detail p{margin-top:12px}#detail strong{color:#903c4a;margin-right:12px}
-footer{border-top:1px solid #ded6ca;margin:28px 0;padding:18px 0;font-size:13px}
-@media(max-width:600px){.hero{padding:34px 6% 100px}.hero p{font-size:13px;max-width:68%}main,header{padding:0 14px}header{height:58px}#keys{gap:6px}.han{font-size:26px}#keys button{font-size:14px;padding:10px 0}#detail{padding:18px}h1{font-size:clamp(23px,6.6vw,34px)}}
-</style></head><body>
-<header><b>☾　우리끼리 사주방</b><span>四柱八字</span></header>
-<main>
-<div class="hero">
-<svg viewBox="0 0 860 300" preserveAspectRatio="none" aria-hidden="true">
-<defs><pattern id="stars" width="167" height="104" patternUnits="userSpaceOnUse"><g fill="#ffe6bc"><circle cx="14" cy="14" r="1"/><circle cx="102" cy="72" r="1.3"/><circle cx="68" cy="33" r=".7"/><path d="M142 22l1 5 4 1-4 1-1 5-1-5-4-1 4-1z"/></g></pattern></defs>
-<rect width="860" height="210" fill="url(#stars)" opacity=".65"/>
-<path fill="#87718d" d="M0 251L195 220 260 227 430 195 496 211 590 161 626 173 790 119 860 133V300H0"/>
-<path fill="#604f72" d="M0 195L78 217 121 208 251 250 364 220 502 244 686 183 732 198 860 155V300H0"/>
-<path fill="#393552" d="M0 213Q190 265 340 248T562 245L704 212 750 221 860 186V300H0"/>
-<path fill="#22233d" d="M0 236Q220 301 474 265T860 216V300H0"/>
-<path fill="#22233d" d="M716 237v-33h-16q29-5 48-22l3-9 3 9q19 17 48 22h-16v33h-6v-31h-27v31h-5v-31h-26v31z"/>
-</svg>
-<div style="position:absolute;right:10%;top:19%;width:15%;max-width:86px;aspect-ratio:1;background:#ffe3ab;border-radius:50%;box-shadow:0 0 44px #ffe9af70;z-index:-2"></div>
-<small>명리 입문</small><h1>우리끼리 사주방</h1><p>한 글자씩, 사주팔자의 뜻을 함께 읽어봐요.</p>
-</div>
-<nav aria-label="공부 주제"><button>오행</button><button>천간</button><button>지지</button></nav>
-<h2 id="title"></h2><p id="hint"></p><div id="keys"></div>
-<div id="detail" aria-live="polite"></div>
-<footer>전통 명리학의 용어와 상징을 익히는 공개 공부방이에요.</footer>
-</main><script>
-const get=id=>document.getElementById(id),tabs=[...document.querySelectorAll('nav button')];
-const groups=[
-['오행의 상생과 상극','글자를 누르면 어떤 기운을 돕고 제어하는지 볼 수 있어요.','木火土金水','목화토금수','01234'],
-['하늘의 열 글자, 천간','사주에서 각 기둥의 위쪽 글자예요. 태어난 날의 천간을 일간이라고 해요.','甲乙丙丁戊己庚辛壬癸','갑을병정무기경신임계','0011223344'],
-['땅의 열두 글자, 지지','각 기둥의 아래쪽 글자예요. 글자를 눌러 띠 동물과 오행을 확인해 보세요.','子丑寅卯辰巳午未申酉戌亥','자축인묘진사오미신유술해','420021123324']];
-const colors=['#d7e7d9 #205844','#f6d9d2 #923e37','#f6e5bf #81540e','#e9e4df #554f51','#dae2f2 #304575'],names=['나무','불','흙','쇠','물'],animals='쥐 소 호랑이 토끼 용 뱀 말 양 원숭이 닭 개 돼지'.split(' '),ex=['나무가 타면서 불을 키워요.','불이 타고 남은 재는 흙으로 돌아가요.','흙 속에서 광물이 생겨나요.','차가운 금속 표면에 물방울이 맺히는 모습을 떠올려 보세요.','물은 나무를 자라게 해요.'];
-function show(t){
- const [title,hint,han,ko,idx]=groups[t],keys=get('keys'),o=groups[0][3];
- tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===t));
- get('title').textContent=title;get('hint').textContent=hint;keys.replaceChildren();
- keys.style.gridTemplateColumns='repeat('+(t===2?6:5)+',1fr)';
- [...han].forEach((ch,i)=>{
- const b=document.createElement('button'),j=+idx[i],[bg,ink]=colors[j].split(' ');
- b.style.cssText='--bg:'+bg+';--ink:'+ink;b.innerHTML='<span class="han">'+ch+'</span>'+ko[i];
- b.onclick=()=>{
- [...keys.children].forEach(x=>x.setAttribute('aria-pressed',x===b));
- const pair=(k)=>ko[k]+'('+han[k]+')',pol=i%2?'음':'양';
- get('detail').innerHTML='<b>'+pair(i)+' · '+(t?pol+o[j]:names[i])+'</b>'+(t===0?
- '<p><strong>상생</strong>'+o[i]+'생'+o[(i+1)%5]+'　'+ex[i]+'</p><p><strong>상극</strong>'+o[i]+'극'+o[(i+2)%5]+'　'+['나무뿌리가 흙을 파고들어요.','불이 쇠를 녹여요.','흙으로 둑을 쌓아 물길을 막아요.','쇠도끼로 나무를 잘라요.','물이 불을 꺼요.'][i]+'</p>':
- '<p><strong>오행</strong>'+o[j]+' · '+names[j]+'</p><p><strong>'+(t===1?'짝이 되는 천간</strong>'+pair(i^1)+' · '+(i%2?'양':'음')+o[j]:'띠 동물</strong>'+animals[i])+'</p>')
- };keys.append(b)
- });keys.firstChild.click()
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:22px}body{margin:0;background:#fffaf2;color:#312e28;font:16px/1.62 system-ui,"Apple SD Gothic Neo",sans-serif;word-break:keep-all}header,main,footer{max-width:1216px;margin:auto;padding-inline:clamp(20px,5vw,70px)}header{display:flex;height:76px;align-items:center;justify-content:space-between;border-bottom:1px solid #dacfbf}a{color:inherit;text-decoration:none}.logo{font-weight:850;font-size:21px}.flower{color:#bc593c;margin-right:8px}nav{display:flex;gap:24px;font-size:14px;font-weight:650}nav a:hover{text-decoration:underline}.hero{display:grid;grid-template-columns:.78fr 1.48fr;align-items:center;gap:32px;padding:62px 0 65px}.over{color:#94543a;letter-spacing:.18em;font-size:13px;font-weight:750}.hero h1{font-family:Georgia,"Nanum Myeongjo",serif;font-size:clamp(42px,5vw,75px);line-height:1.2;letter-spacing:-.075em;margin:14px 0}.hero p{color:#655b50}.cta{display:inline-block;background:#81482e;color:white;border-radius:30px;padding:10px 21px;font-weight:700;margin-top:7px}.frame{background:white;padding:9px 9px 0;box-shadow:0 8px 22px #583c2724;transform:rotate(1.4deg);position:relative;margin:0}.frame:before{content:"";position:absolute;top:-13px;left:40%;background:#ead4aecc;width:21%;height:27px;transform:rotate(-5deg);z-index:1}.scene{position:relative}.scene img{display:block;width:100%}.hit{position:absolute;transform:translate(-50%,-50%);width:16%;height:32%;border:none;background:transparent;border-radius:50%;cursor:pointer}.hit:hover,.hit:focus-visible{outline:3px dashed white}.frame figcaption{text-align:center;font-size:14px;padding:7px;color:#776553}.sectionTitle{display:flex;align-items:baseline;gap:14px;border-top:1px solid #d8ccba;padding-top:26px}.sectionTitle h2{font-size:30px;letter-spacing:-.06em;margin:0}.sectionTitle span{color:#876b58;font-size:14px}.strip{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin:20px 0}.pick{background:transparent;color:#5c524a;border:1px solid transparent;border-radius:16px;padding:8px 3px;cursor:pointer;font:inherit;font-weight:700}.pick img{display:block;width:clamp(38px,5.3vw,70px);aspect-ratio:1;margin:0 auto 4px;border-radius:50%}.pick[aria-pressed=true]{background:#f4e5d1;border-color:#c39d75;color:#5e351e}.pick:hover{background:#f6ecde}.profile{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:30px;background:#fff;border:1px solid #dfd3c4;border-radius:20px;align-items:start}.portrait{width:100%;border-radius:13px}.profile h3{margin:1px 0;font-size:30px}.sub{color:#886951;font-size:14px;font-weight:650}.quote{font-size:20px;font-weight:bold;margin:6px 0 16px}.desc{margin:8px 0}.desc b{display:block;color:#855437;font-size:14px}.pillars{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.pillars span{background:#f6f0e7;padding:3px 10px;border-radius:6px;font-size:14px}footer{padding-block:25px 36px;color:#76695d;font-size:13px}button:focus-visible,a:focus-visible{outline:3px solid #81522d;outline-offset:2px}@media(max-width:740px){header{height:60px}nav{gap:13px}.hero{grid-template-columns:1fr;gap:27px;padding:28px 0 38px}.hero h1 br{display:none}.hero h1{font-size:42px}.hero p{margin:8px 0}.frame{margin:0 4px}.strip{grid-template-columns:repeat(5,1fr);gap:4px}.pick img{width:44px}.profile{grid-template-columns:1fr;padding:20px;gap:12px}.portrait{width:115px}.sectionTitle{padding-top:20px}.hero .cta{display:none}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><header><a class="logo" href="#home"><span class="flower">✿</span>사주풀이방</a><nav><a href="#home">홈</a><a href="#members">멤버 소개</a></nav></header><main id="home"><section class="hero"><div><span class="over">우리들의 사주 앨범</span><h1>아홉 친구의<br> 사주풀이방</h1><p>사진 속 친구를 골라봐.<br>각자의 성격과 사주 이야기가 열려.</p><a class="cta" href="#members">친구들 만나기</a></div><figure class="frame"><div class="scene"><img src="pics/group.webp" width="1672" height="941" style="height:auto" alt="꽃밭에서 이름표를 달고 모인 아홉 동물 친구들" fetchpriority="high"></div><figcaption>핫뚜까지, 아홉 친구의 봄 소풍</figcaption></figure></section><section id="members"><div class="sectionTitle"><h2>멤버 소개</h2><span>아홉 친구</span></div><div class="strip" aria-label="소개할 멤버 선택"></div><article class="profile" aria-live="polite"></article></section></main><footer>사주풀이방 · 멤버 소개는 전통 명리의 물상을 바탕으로 그린 캐릭터 이야기야.</footer><script src="members.js"></script><script>
+const strip=document.querySelector('.strip'),scene=document.querySelector('.scene'),profile=document.querySelector('.profile');
+function select(i){
+ const [name,animal,day,element,land,quote,personality,features,pillars]=members[i];
+ Array.from(strip.children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ profile.innerHTML='<img class="portrait" src="pics/m'+i+'.webp" alt="'+name+'의 '+animal+' 인형 사진"><div><div class="sub">'+day+'일주 · '+element+' · '+land+'</div><h3>'+name+'</h3><p class="quote">'+quote+'</p><p class="desc"><b>성격</b>'+personality+'</p><p class="desc"><b>사주 특징</b>'+features+'</p><div class="pillars">'+pillars.split(' ').map((p,j)=>'<span>'+['년주','월주','일주','시주'][j]+' '+p+'</span>').join('')+'</div></div>';
 }
-tabs.forEach((b,t)=>b.onclick=()=>show(t));show(0)
-</script></body></html>
+members.forEach(([name,,,,,,,,,x,y],i)=>{
+ const b=document.createElement('button');b.className='pick';b.innerHTML='<img alt="" src="pics/m'+i+'.webp">'+name;b.onclick=()=>select(i);strip.append(b);
+ const h=document.createElement('button');h.className='hit';h.style.left=x/6+'%';h.style.top=y/3.38+'%';h.setAttribute('aria-label',name+' 소개 보기');h.title=name;h.onclick=()=>{select(i);document.getElementById('members').scrollIntoView();b.focus({preventScroll:true})};scene.append(h);
+});select(0);
+</script></html>
