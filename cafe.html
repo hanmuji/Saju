@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4b3023">
+<title>카페 아홉 · 친구들 만나기</title>
+<style>
+:root{--milk:#fffaf0;--ink:#432c21;--tea:#ae512f;--leaf:#36594d;--gap:clamp(14px,2.28vw,36px);--high:calc(env(safe-area-inset-top) + var(--gap));--low:calc(env(safe-area-inset-bottom) + var(--gap))}
+*{box-sizing:border-box}body{margin:0;overflow:hidden;color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:#f3dcbb;word-break:keep-all}
+button,a{color:inherit;cursor:pointer;text-decoration:none;font:inherit;border:0;outline-offset:4px;font-weight:720;letter-spacing:-.035em;touch-action:manipulation}button{background:transparent;padding:0}button:active{transform:scale(.956)}:focus-visible{outline:3px solid #e57746}svg{display:block;flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#room,#still,#interface,#load,#marks{position:fixed;inset:0;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}#room{cursor:grab;outline:none}#room:active{cursor:grabbing}#still{background:#f2dfc6 center center/cover no-repeat}
+#interface,#marks,#hint,#greeting,#reticle{pointer-events:none}#interface{background:linear-gradient(#29160e3b,transparent 17%,transparent 76%,#28140940)}#interface>*:not(#marks,#hint,#greeting){pointer-events:auto}
+.anchor,.floors,.tools,.corner,#hint,.floating,#pad{position:absolute;display:flex;align-items:center}
+button,a,.floors,.tools{ -webkit-tap-highlight-color:transparent}
+.pill,.tool,.floors,.where,.pin{background:rgba(255,251,241,.955);box-shadow:0 4px 20px #32150725,0 1px 3px #4b220c21,inset 0 0 0 1px #fff7;border-radius:40px;display:flex;align-items:center;justify-content:center}
+.anchor{top:var(--high);left:var(--gap);gap:11px}
+.round{height:46px;width:46px;border-radius:50%}.brand{display:flex;align-items:center;color:#fffdf1;text-shadow:0 1px 6px #31150290;gap:9px;line-height:1}
+.brand>b{font:italic bold 28px/1.12 Georgia,serif;letter-spacing:-1.5px}
+.brand svg{width:37px;height:37px;filter:drop-shadow(0 1px 3px #3a1d1950)}
+.floors{top:var(--high);left:50%;transform:translateX(-50%);padding:4px;gap:2px}
+.floors button{height:39px;min-width:72px;border-radius:34px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:5px;color:#745b48}
+.floors button[aria-pressed=true]{background:var(--ink);color:var(--milk);box-shadow:0 2px 7px #38180b26}
+.tools{right:var(--gap);top:var(--high);gap:10px}
+.tool{gap:8px;height:46px;padding:0 19px 0 16px;background:#834224;color:var(--milk);box-shadow:0 2px 14px #45231433,inset 0 1px 2px #fff3}
+.pill:hover,.tool:hover,.where button:hover{filter:brightness(1.06)}.where{position:absolute;bottom:var(--low);left:50%;transform:translateX(-50%);gap:0;padding:5px 7px;min-height:49px;background:#38251ee8;color:var(--milk);box-shadow:0 3px 21px #34221c32}
+.where button{display:flex;align-items:center;justify-content:center;gap:7px;height:39px;border-radius:36px;min-width:39px}
+.where button:hover{background:#fff2}
+#place{min-width:142px;padding:0 12px;font-size:15px}#place svg{width:18px;height:18px;color:#ffda98}
+.corner{bottom:var(--low);right:var(--gap);gap:10px}
+#hint{bottom:calc(var(--low) + 57px);width:100%;justify-content:center;gap:7px;color:#fffdf4;font-weight:650;font-size:13px;filter:drop-shadow(0 1px 2px #250d00) drop-shadow(0 0px 5px #40210c);transition:opacity .5s}
+#hint.hide,.pin[hidden],[hidden]{display:none!important}
+#pad{bottom:var(--low);left:var(--gap);width:116px;height:116px;touch-action:none;justify-content:center;border-radius:100%;background:#39271c42;border:1.5px solid #fffbdf90;box-shadow:0 2px 19px #24140c23;cursor:move}
+#pad i{position:absolute;width:47px;height:47px;border-radius:100%;background:#fff8e8ef;box-shadow:0 4px 9px #4e291d47}
+#pad:after,#pad:before{position:absolute;content:"";width:6px;height:6px;border-radius:50%;background:#fff7de;box-shadow:0 87px #fff7de;top:10px}#pad:before{transform:rotate(90deg);transform-origin:3px 46px}
+.pin,#greeting{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.pin{pointer-events:auto;gap:5px;border-radius:15px;border:1.4px solid #78503c7d;background:#fff8e8f7;font-size:13px;font-weight:800;padding:3px 11px;box-shadow:0 2px 5px #32130729;line-height:1.4}
+.pin:after,#greeting:after{content:'';position:absolute;width:8px;height:8px;transform:rotate(45deg);border-right:1.4px solid #78503c7d;border-bottom:1.4px solid #78503c7d;background:#fff8e8;bottom:-5px;left:calc(50% - 4px)}
+.pin:hover,.pin:focus-visible{background:#ffedc4;z-index:5}
+#greeting{padding:10px 15px;background:#fff8e8;font-size:14px;font-weight:710;border-radius:18px;box-shadow:0 5px 10px #3013092e;z-index:1}
+#load{display:grid;place-content:center;text-align:center;background:#fff6e7;transition:opacity .4s;z-index:10}
+#load b{font:italic bold 40px Georgia;color:#793e25}#load span{display:block;margin:12px 0 25px;color:#91614b;font-size:15px}#load i{display:block;height:3px;width:180px;margin:auto;border-radius:9px;background:linear-gradient(90deg,#be693d,#803718,#f0d7b3,#f0d7b3);background-size:250% 100%;animation:coffee 1.4s ease infinite alternate}
+@keyframes coffee{0%{background-position:90%}100%{background-position:0}}
+dialog{background:var(--milk);border:none;max-width:calc(100% - 28px);width:398px;border-radius:27px;color:inherit;box-shadow:0 24px 85px #1e10084d;padding:23px 24px 25px;max-height:90dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#28160d64;backdrop-filter:blur(4px)}dialog header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}dialog h2{font-size:22px;margin:0;letter-spacing:-.058em}
+dialog .exit{border-radius:50%;background:#f2e7d8;width:34px;height:34px;display:grid;place-content:center}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.choose{border-radius:16px;border:1px solid #e1cdb4;display:flex;align-items:center;flex-direction:column;padding:9px 2px 8px;line-height:1.5}.choose img,.talk img{width:66px;height:66px;border-radius:50%;object-fit:cover;margin-bottom:3px}
+.choose:hover,.spot:hover{background:#f5e7d6}.choose small{color:#906b51;font-size:11px}
+.spot{display:flex;gap:11px;align-items:center;width:100%;padding:12px 8px;border-top:1px solid #e6d8c8;color:#463424;text-align:left}.spot em{font:600 14px Georgia;color:#ac5835}.spot svg{margin-left:auto;width:16px}.how{line-height:1.8;color:#725746}.how div{padding:11px 0;border-top:1px solid #e8d5bc}.how b{display:block;color:#472b1a;font-size:15px}
+.talk{display:flex;gap:9px;align-items:center;flex-direction:column;text-align:center}.talk img{width:105px;height:105px}.talk p{font-size:18px;font-weight:700;margin:0 0 8px;line-height:1.6}.talk small{color:#91644b}.talk a{border-radius:25px;padding:10px 23px;background:var(--leaf);color:white}.talk button{color:#995339;font-size:14px;padding:7px}
+@media(min-width:770px) and (pointer:fine){#pad{height:93px;width:93px}#pad i{width:38px;height:38px}#pad:after,#pad:before{box-shadow:0 66px #fff7de}#pad:before{transform-origin:3px 35.5px}}
+@media(max-width:720px),(max-height:480px){.brand svg,#full{display:none}.round{width:39px;height:39px}.anchor,.tools{gap:7px}.floors{padding:3px}.floors button{min-width:53px;height:33px;font-size:14px}.brand>b{font-size:21px}.tool{height:39px;font-size:13px;padding:0 13px;gap:6px}.tool svg{width:18px}.where{bottom:calc(var(--low) + 2px);padding:2px 3px;min-height:43px}#pad{width:102px;height:102px}#pad:after,#pad:before{box-shadow:0 73px #fff7de}#pad:before{transform-origin:3px 39.5px}#hint{bottom:calc(var(--low) + 116px);font-size:12px}#place{font-size:14px;min-width:116px;padding:0 4px}.pin{font-size:12px;padding:2px 8px}.tools{gap:6px}dialog{padding:17px 18px 16px}}
+@media(max-width:590px){.brand{display:none}.tools #help{display:none}.floors{left:50%}#friendsBtn{padding:0 10px}.where{left:auto;right:var(--gap);transform:none}.corner{bottom:calc(var(--low) + 54px)}#hint{bottom:calc(var(--low) + 117px)}}
+@media(max-width:356px){#friendsBtn span{display:none}#friendsBtn{width:39px}#hint{font-size:11px}.floors button{min-width:46px}}
+@media(max-height:500px){#pad{width:84px;height:84px}#pad:before,#pad:after{box-shadow:0 57px #fff7de}#pad:before{transform-origin:3px 31.5px}#pad i{width:35px;height:35px}#hint{display:none!important}.choose img{width:46px;height:46px}.opts{gap:5px}.choose{padding:4px}dialog header{margin-bottom:6px}.talk img{width:64px;height:64px}}
+#info{display:none} @media(max-width:590px){#info:not([hidden]){display:flex}}#load{background:linear-gradient(#25160825,#26100968),url("views/one.webp") center/cover}
+#load>div{border-radius:24px;background:#fff9eeeF;padding:24px 32px;box-shadow:0 10px 44px #36160224}
+@media(max-aspect-ratio:1/1){#still{background-size:contain;background-color:#422c20}}
+</style>
+</head><body>
+<canvas id="room" aria-label="아홉 친구의 3D 카페" tabindex="0"></canvas>
+<div id="still" hidden></div>
+<div id="interface">
+ <div class="anchor"><a href="./" class="pill round" aria-label="사주풀이방으로 돌아가기" title="사주풀이방으로" data-i="back"></a><div class="brand"><i data-i="coffee"></i><b>Café Neuf</b></div></div>
+ <div class="floors" aria-label="층 이동"><button id="f1" aria-pressed="true">1층</button><button id="f2" aria-pressed="false">2층</button></div>
+ <div class="tools"><button id="friendsBtn" class="tool" data-i="users"><span>친구 찾기</span></button><button id="help" class="pill round" aria-label="이용 방법" data-i="help"></button><button class="pill round" id="full" aria-label="전체 화면" data-i="full"></button></div>
+ <div id="marks"></div><div id="greeting" hidden></div>
+ <div id="pad" aria-label="이동 스틱"><i></i></div>
+ <div class="where"><button id="prev" aria-label="이전 자리" data-i="left"></button><button id="place" data-i="pin"><span>입구</span></button><button id="next" aria-label="다음 자리" data-i="right"></button></div>
+ <div class="corner"><button id="reset" class="pill round" aria-label="처음 자리로" title="처음 자리로" data-i="reset"></button><button id="info" class="pill round" aria-label="이용 방법" data-i="help" hidden></button></div>
+ <div id="hint"></div>
+</div>
+<dialog id="pop"><header><h2 id="title9"></h2><button class="exit" aria-label="닫기" data-i="cross"></button></header><section id="content9"></section></dialog>
+<div id="load"><div><b>Café Neuf</b><span id="waiting">아홉 친구가 커피를 내리고 있어요</span><i></i></div></div>
+<script src="./members.js"></script>
+<script src="./visit.js"></script>
+<script src="./neuf-3d.js" defer></script><script src="./house.js" defer></script>
+</body></html>
